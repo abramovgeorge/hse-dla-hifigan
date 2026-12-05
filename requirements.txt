@@ -4,6 +4,7 @@ torchaudio==2.2.0
 datasets
 soundfile
 numpy==1.26.4
+scipy==1.15.3
 torch_audiomentations
 tqdm
 matplotlib
@@ -11,6 +12,7 @@ pandas
 wandb
 comet_ml
 hydra-core
+wget
 
 black
 isort

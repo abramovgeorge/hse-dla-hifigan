@@ -1,0 +1,42 @@
+mel_eps: 1.0e-5
+
+train:
+  audio:
+    _target_: torchvision.transforms.RandomCrop
+    size: [1, 8192]
+
+  get_spectrogram:
+    _target_: torchaudio.transforms.MelSpectrogram
+    sample_rate: 22050
+    n_fft: 1024
+    win_length: 1024
+    hop_length: 256
+    n_mels: 80
+    f_min: 0.0
+    f_max: 8000.0
+    power: 1.0
+    normalized: false
+    norm: slaney
+    mel_scale: slaney
+    center: true
+    pad_mode: reflect
+
+  spectrogram_raw:
+    _target_: src.transforms.log_mel.LogMel
+    eps: ${transforms.instance_transforms.mel_eps}
+
+  spectrogram:
+    _target_: torchvision.transforms.Compose
+    transforms:
+      - _target_: torchvision.transforms.functional.crop
+        _partial_: true
+        top: 0
+        left: 0
+        height: 80
+        width: 32
+      - ${transforms.instance_transforms.train.spectrogram_raw}
+
+inference:
+  get_spectrogram: ${..train.get_spectrogram}
+  spectrogram: ${..train.spectrogram_raw}
+  spectrogram_raw: ${..train.spectrogram_raw}

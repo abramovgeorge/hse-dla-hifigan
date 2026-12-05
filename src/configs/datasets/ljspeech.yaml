@@ -1,0 +1,15 @@
+train:
+  _target_: src.datasets.ljspeech_dataset.LJSpeechDataset
+  part: train
+  seed: ${trainer.seed}
+  val_len: 0.1
+  target_sr: ${transforms.instance_transforms.train.get_spectrogram.sample_rate}
+  instance_transforms: ${transforms.instance_transforms.train}
+
+val:
+  _target_: src.datasets.ljspeech_dataset.LJSpeechDataset
+  part: val
+  seed: ${trainer.seed}
+  val_len: ${datasets.train.val_len}
+  target_sr: ${datasets.train.target_sr}
+  instance_transforms: ${transforms.instance_transforms.inference}

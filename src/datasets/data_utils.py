@@ -1,4 +1,6 @@
+from functools import partial
 from itertools import repeat
+from math import log
 
 from hydra.utils import instantiate
 
@@ -43,15 +45,13 @@ def move_batch_transforms_to_device(batch_transforms, device):
                 transforms[transform_name] = transforms[transform_name].to(device)
 
 
-def get_dataloaders(config, text_encoder, device):
+def get_dataloaders(config, device):
     """
     Create dataloaders for each of the dataset partitions.
     Also creates instance and batch transforms.
 
     Args:
         config (DictConfig): hydra experiment config.
-        text_encoder (CTCTextEncoder): instance of the text encoder
-            for the datasets.
         device (str): device to use for batch transforms.
     Returns:
         dataloaders (dict[DataLoader]): dict containing dataloader for a
@@ -69,7 +69,7 @@ def get_dataloaders(config, text_encoder, device):
     for dataset_partition in config.datasets.keys():
         # dataset partition init
         dataset = instantiate(
-            config.datasets[dataset_partition], text_encoder=text_encoder
+            config.datasets[dataset_partition]
         )  # instance transforms are defined inside
 
         assert config.dataloader.batch_size <= len(dataset), (
@@ -80,7 +80,12 @@ def get_dataloaders(config, text_encoder, device):
         partition_dataloader = instantiate(
             config.dataloader,
             dataset=dataset,
-            collate_fn=collate_fn,
+            collate_fn=partial(
+                collate_fn,
+                spectrogram_pad_value=log(
+                    config.transforms.instance_transforms.get("mel_eps", 1)
+                ),
+            ),
             drop_last=(dataset_partition == "train"),
             shuffle=(dataset_partition == "train"),
             worker_init_fn=set_worker_seed,
