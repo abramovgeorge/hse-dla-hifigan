@@ -1,2 +1,6 @@
 train: []
-inference: []
+inference:
+  - _target_: src.metrics.UTMOSMetric
+    name: utmos
+    sample_rate: ${datasets.val.target_sr}
+    device: ${trainer.device}
