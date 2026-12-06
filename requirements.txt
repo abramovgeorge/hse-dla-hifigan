@@ -13,6 +13,7 @@ wandb
 comet_ml
 hydra-core
 wget
+speechbrain==1.1.0
 
 black
 isort
