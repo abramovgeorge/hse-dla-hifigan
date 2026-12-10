@@ -2,7 +2,10 @@ _target_: src.model.hifigan.HiFiGAN
 generator:
   _target_: src.model.generator.HiFiGANGenerator
   n_mels: ${transforms.instance_transforms.train.get_spectrogram.n_mels}
+  num_channels: 512
 mpd:
   _target_: src.model.discriminator.MultiPeriodDiscriminator
+  num_channels: 96
 msd:
   _target_: src.model.discriminator.MultiScaleDiscriminator
+  num_channels: 96

@@ -40,7 +40,7 @@ class MRF(nn.Module):
         self.nets = nn.ModuleList(ResBlock(num_channels, k, D) for k in ks)
 
     def forward(self, x):
-        return sum(net(x) for net in self.nets)
+        return sum(net(x) for net in self.nets) / len(self.nets)
 
 
 class HiFiGANGenerator(nn.Module):

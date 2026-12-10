@@ -14,6 +14,7 @@ comet_ml
 hydra-core
 wget
 speechbrain==1.1.0
+nemo-text-processing==1.1.0
 
 black
 isort

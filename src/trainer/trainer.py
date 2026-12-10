@@ -44,7 +44,7 @@ class Trainer(BaseTrainer):
         batch.update(outputs)
 
         if not self.is_train:
-            batch["fake_audio"] = batch["fake_audio"][..., : batch["audio"].size(-1)]
+            batch["fake_audio"] = batch["fake_audio"][..., : batch["audio"].shape[-1]]
 
         batch["real_outputs"] = self.model.discriminator(batch["audio"])
         batch["fake_outputs"] = self.model.discriminator(batch["fake_audio"].detach())
