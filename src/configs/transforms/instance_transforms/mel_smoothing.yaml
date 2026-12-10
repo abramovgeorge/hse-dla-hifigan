@@ -1,0 +1,15 @@
+defaults:
+  - mel_only
+  - _self_
+
+train:
+  spectrogram:
+    transforms:
+      - _target_: torchvision.transforms.functional.crop
+        _partial_: true
+        top: 0
+        left: 0
+        height: 80
+        width: 32
+      - ${transforms.instance_transforms.train.spectrogram_raw}
+      - _target_: src.transforms.spec_augs.mel_smoothing.MelSmoothing
