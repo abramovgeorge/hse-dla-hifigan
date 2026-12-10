@@ -40,7 +40,9 @@ def main(config):
     model = instantiate(config.model).to(device)
     print(model)
 
-    acoustic_model = AcousticModel(device=device)
+    acoustic_model = (
+        None if config.datasets.resynthesize else AcousticModel(device=device)
+    )
 
     # save_path for model predictions
     save_path = ROOT_PATH / "data" / "saved" / config.inferencer.save_path

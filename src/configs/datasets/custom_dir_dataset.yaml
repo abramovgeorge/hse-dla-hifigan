@@ -1,2 +1,9 @@
 _target_: src.datasets.CustomDirDataset
 data_dir: null
+resynthesize: false
+target_sr: ${transforms.instance_transforms.inference.get_spectrogram.sample_rate}
+audio_to_mel:
+  _target_: torch.nn.Sequential
+  _args_:
+    - ${transforms.instance_transforms.inference.get_spectrogram}
+    - ${transforms.instance_transforms.inference.spectrogram}
