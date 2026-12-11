@@ -1,18 +1,18 @@
-# Automatic Speech Recognition (ASR) with PyTorch
+# HiFiGAN Vocoder with PyTorch
 
 <p align="center">
   <a href="#about">About</a> •
   <a href="#installation">Installation</a> •
   <a href="#how-to-use">How To Use</a> •
+  <a href="#comet-ml-project">CometML Project</a> •
+  <a href="#demo-notebook">Demo Notebook</a> •
   <a href="#credits">Credits</a> •
   <a href="#license">License</a>
 </p>
 
 ## About
 
-This repository contains a template for solving ASR task with PyTorch. This template branch is a part of the [HSE DLA course](https://github.com/markovka17/dla) ASR homework. Some parts of the code are missing (or do not follow the most optimal design choices...) and students are required to fill these parts themselves (as well as writing their own models, etc.).
-
-See the task assignment [here](https://github.com/markovka17/dla/tree/2024/hw1_asr).
+This repository contains a solution for the HiFiGAN homework of the HSE DLA course
 
 ## Installation
 
@@ -43,6 +43,8 @@ Follow these steps to install the project:
    source project_env/bin/activate
    ```
 
+In this repo, Python 3.10 was used.
+
 1. Install all required packages
 
    ```bash
@@ -56,19 +58,49 @@ Follow these steps to install the project:
 
 ## How To Use
 
-To train a model, run the following command:
+To train a model and reproduce the homework submission, run the following command:
 
 ```bash
-python3 train.py -cn=CONFIG_NAME HYDRA_CONFIG_ARGUMENTS
+python train.py
 ```
 
-Where `CONFIG_NAME` is a config from `src/configs` and `HYDRA_CONFIG_ARGUMENTS` are optional arguments.
-
-To run inference (evaluate the model or save predictions):
+To run inference on the final model use
 
 ```bash
-python3 inference.py HYDRA_CONFIG_ARGUMENTS
+python synthesize.py \
+    inferencer.from_pretrained=path/to/hifigan/model_best.pth \
+    'text="Sample text."'
 ```
+Final model checkpoints can be found [here](https://drive.google.com/file/d/17ROQ-B871FA7LQz74uf3qV3mTcb_J0W9/view?usp=sharing), or downloaded with a script
+
+```bash
+pip install gdown
+gdown 17ROQ-B871FA7LQz74uf3qV3mTcb_J0W9 -O hifigan.zip
+```
+To synthesize a dataset from utterances run
+
+```bash
+python synthesize.py \
+    inferencer.from_pretrained=path/to/hifigan/model_best.pth \
+    datasets.data_dir=path/to/test_data \
+```
+
+To synthesize a dataset from utterances run
+
+```bash
+python synthesize.py \
+    inferencer.from_pretrained=path/to/hifigan/model_best.pth \
+    datasets.data_dir=path/to/test_data \
+    datasets.resynthesize=true
+```
+
+## CometML Project
+
+CometML project with the report can be found [here](https://www.comet.com/abramov-g-evg/hse-dla-hifigan/)
+
+## Demo Notebook
+
+Google Colab demo notebook can be found [here](https://colab.research.google.com/drive/1h1EeBSj2jLjIScCIjbgCzYz2vcs-t-Ge?usp=sharing), or in a repo.
 
 ## Credits
 
