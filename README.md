@@ -85,7 +85,7 @@ python synthesize.py \
     datasets.data_dir=path/to/test_data \
 ```
 
-To synthesize a dataset from utterances run
+To resynthesize a dataset from audios run
 
 ```bash
 python synthesize.py \
